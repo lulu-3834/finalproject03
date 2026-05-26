@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>學習單第二版</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="game-container">
+  <header class="game-header">
+    <h1>我的身體我做主</h1>
+    <h2>身體紅綠燈</h2>
+    <p class="intro-text">
+      我們都是自己身體的主人，別人不能任意觸碰我的身體。<br>
+      小朋友，請幫球球糖糖貼上紅、黃、綠的貼紙吧！
+    </p>
+  </header>
+
+  <section class="section-block layout-split">
+    <div class="body-map">
+       <img src="https://i.ibb.co/BKwK5t64/20260522-091111-0000.png" alt="Body" class="body-img">
+<!--球球的身體感應點--> 
+  <div class="drop-zone circle" id="zone-head" data-part="頭部" style="top: 12%; left: 23%;"></div>
+  
+  <div class="drop-zone circle" id="zone-cheek-l" data-part="左臉頰" style="top: 34%; left: 13%;"></div>
+  <div class="drop-zone circle" id="zone-cheek-r" data-part="右臉頰" style="top: 34%; left: 32%;"></div>
+  
+  <div class="drop-zone circle" id="zone-shoulder-l" data-part="左肩膀" style="top: 42%; left: 15%;"></div>
+  <div class="drop-zone circle" id="zone-shoulder-r" data-part="右肩膀" style="top: 42%; left: 31%;"></div>
+  
+  <div class="drop-zone ellipse" id="zone-chest" data-part="胸部" style="top: 50%; left: 23%;"></div>
+  
+  <div class="drop-zone ellipse-v" id="zone-arm-l" data-part="左手臂" style="top: 55%; left: 10%;"></div>
+  <div class="drop-zone ellipse-v" id="zone-arm-r" data-part="右手臂" style="top: 55%; left: 36%;"></div>
+  
+  <div class="drop-zone ellipse" id="zone-private" data-part="隱私部位" style="top: 68%; left: 23%;"></div>
+  
+  <div class="drop-zone ellipse-v" id="zone-thigh-l" data-part="左大腿" style="top: 80%; left: 16%;"></div>
+  <div class="drop-zone ellipse-v" id="zone-thigh-r" data-part="右大腿" style="top: 80%; left: 29%;"></div>
+  
+  <div class="drop-zone circle" id="zone-hand-l" data-part="左手掌" style="top: 67%; left: 6%;"></div>
+  <div class="drop-zone circle" id="zone-hand-r" data-part="右手掌" style="top: 67%; left: 39%;"></div>
+  
+  <div class="drop-zone ellipse" id="zone-ankle-l" data-part="左腳踝" style="top: 91%; left: 16%;"></div>
+  <div class="drop-zone ellipse" id="zone-ankle-r" data-part="右腳踝" style="top: 91%; left: 29%;"></div>
+
+<!--糖糖的身體感應點-->
+  <div class="drop-zone circle" id="zone-head" data-part="頭部" style="top: 15%; left: 76%;"></div>
+  
+  <div class="drop-zone circle" id="zone-cheek-l" data-part="左臉頰" style="top: 35%; left: 67%;"></div>
+  <div class="drop-zone circle" id="zone-cheek-r" data-part="右臉頰" style="top: 35%; left: 86%;"></div>
+  
+  <div class="drop-zone circle" id="zone-shoulder-l" data-part="左肩膀" style="top: 42%; left: 70%;"></div>
+  <div class="drop-zone circle" id="zone-shoulder-r" data-part="右肩膀" style="top: 42%; left: 82%;"></div>
+  
+  <div class="drop-zone ellipse" id="zone-chest" data-part="胸部" style="top: 52%; left: 76%;"></div>
+  
+  <div class="drop-zone ellipse-v" id="zone-arm-l" data-part="左手臂" style="top: 54%; left: 62.5%;"></div>
+  <div class="drop-zone ellipse-v" id="zone-arm-r" data-part="右手臂" style="top: 54%; left: 89.5%;"></div>
+  
+  <div class="drop-zone ellipse" id="zone-private" data-part="隱私部位" style="top: 66%; left: 76%;"></div>
+  
+  <div class="drop-zone ellipse-v" id="zone-thigh-l" data-part="左大腿" style="top: 79%; left: 71%;"></div>
+  <div class="drop-zone ellipse-v" id="zone-thigh-r" data-part="右大腿" style="top: 79%; left: 81%;"></div>
+  
+  <div class="drop-zone circle" id="zone-hand-l" data-part="左手掌" style="top: 64%; left: 59%;"></div>
+  <div class="drop-zone circle" id="zone-hand-r" data-part="右手掌" style="top: 64%; left: 93%;"></div>
+  
+  <div class="drop-zone ellipse" id="zone-ankle-l" data-part="左腳踝" style="top: 89%; left: 72%;"></div>
+  <div class="drop-zone ellipse" id="zone-ankle-r" data-part="右腳踝" style="top: 89%; left: 81%;"></div>
+</div>
+
+    <div class="sticker-sidebar">
+      <div class="sidebar-title">🚥 貼紙區</div>
+      <div class="sticker-box-vertical">
+  <div class="sticker-item">
+    <div class="sticker-circle green" draggable="true" id="sticker-g"></div>
+    <span class="sticker-label">綠燈</span>
+  </div>
+  
+  <div class="sticker-item">
+    <div class="sticker-circle yellow" draggable="true" id="sticker-y"></div>
+    <span class="sticker-label">黃燈</span>
+  </div>
+  
+  <div class="sticker-item">
+    <div class="sticker-circle red" draggable="true" id="sticker-r"></div>
+    <span class="sticker-label">紅燈</span>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <section class="section-block layout-split reverse-mobile">
+    <div class="people-sidebar">
+      <div class="sidebar-title">👥 可以求助的人</div>
+      <div class="people-box">
+        <div class="sticker person-sticker" draggable="true" id="p-mom">👩 媽媽</div>
+        <div class="sticker person-sticker" draggable="true" id="p-dad">👨 爸爸</div>
+        <div class="sticker person-sticker" draggable="true" id="p-teacher">👩‍🏫 老師</div>
+        <div class="sticker person-sticker" draggable="true" id="p-neighbor">🏡 隔壁鄰居</div>
+        <div class="sticker person-sticker" draggable="true" id="p-classmate">🎒 學校同學</div>
+        <div class="sticker person-sticker" draggable="true" id="p-police">👮 警察</div>
+      </div>
+    </div>
+
+    <div class="help-grid-container">
+      <div class="help-grid-title">❓ 當我覺得不舒服時，可以像誰求助？</div>
+      <div class="drop-zone help-large-box" id="zone-help-target" data-part="求助格子">
+        <p class="placeholder-text">把左邊的人物貼紙拖到這裡吧！</p>
+      </div>
+    </div>
+  </section>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

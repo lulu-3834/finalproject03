@@ -1,0 +1,292 @@
+/* --- 整體全螢幕基本設定 --- */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Microsoft JhengHei";
+/*   background-color: #f7f9fc; */
+  background-color: transparent !important;
+  color: #333;
+}
+
+.game-container {
+  max-width: 900px; /* 擴大主容器，容納左右分欄 */
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #f7f9fc; 
+  min-height: 100vh;
+}
+
+/* --- 標題區樣式 --- */
+.game-header {
+  text-align: center;
+  margin-bottom: 30px;
+  /* 💡 修正：拔除白色卡片背景與陰影，改為透明 */
+  background-color: transparent; 
+  padding: 10px 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.game-header h1 {
+  font-size: 2.2rem;
+  color: #ff5e7e;
+  margin: 0 0 10px 0;
+}
+.game-header h2 {
+  font-size: 1.5rem;
+  color: #fbc531;
+  margin: 0 0 15px 0;
+}
+.intro-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #555;
+  margin: 0;
+}
+
+/* --- 左右分欄通用排版 --- */
+.layout-split {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  justify-content: center;
+  /* 💡 修正：拿掉原本的白色背景、內襯與陰影，讓框框感消失 */
+  background-color: transparent; 
+  padding: 10px 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 20px;
+}
+
+/* --- 兩大主軸之間的分隔線 --- */
+.section-divider {
+  border: 0;
+  height: 2px;
+  /* 💡 修正：改成一條溫柔粉嫩的實線，也可以依你畢製的配色修改顏色 */
+  background-color: #ffcbd5; 
+  margin: 40px 0;
+  width: 100%;
+}
+
+/* --- 第一部分：左圖片、右貼紙 --- */
+.body-map {
+  position: relative;
+  width: 100%;
+  max-width: 500px; /* 配合圖片最佳顯示大小 */
+  flex-shrink: 0;
+}
+.body-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 側邊貼紙欄 */
+.sticker-sidebar {
+  flex-grow: 1;
+  background-color: #f1f2f6;
+  padding: 20px;
+  border-radius: 15px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sidebar-title {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #4a4a4a;
+}
+.sticker-box-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+}
+
+/* --- 貼紙選單（右側工具欄）基本樣式 --- */
+.sticker-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: -webkit-grab;
+  cursor: grab;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+  transition: transform 0.2s;
+  
+ 
+
+}
+.sticker-item:active {
+  cursor: -webkit-grabbing;
+  cursor: grabbing;
+}
+
+/* 貼紙圓圈初始大小 */
+.sticker-circle {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+/*   box-shadow: 0 4px 8px rgba(0,0,0,0.15); */
+  box-shadow: none !important;
+  transition: all 0.2s;
+
+  
+}
+.green { background-color: #2ed573; }
+.yellow { background-color: #ffa502; }
+.red { background-color: #ff4757; }
+
+.sticker-label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #4a4a4a;
+}
+
+/* --- 身體感應點共同樣式 --- */
+.drop-zone {
+  position: absolute;
+  border: 2px dashed #5e6263;
+  transform: translate(-50%, -50%); /* 確保定位點在正中心 */
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+/* 當貼紙懸浮在上方時的亮起效果 */
+.drop-zone.hovered {
+  border-color: #ff6b6b;
+  background-color: rgba(255, 107, 107, 0.2);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* 三種基礎形狀分類 */
+.circle { border-radius: 50%; }
+.ellipse { border-radius: 50%; }
+.ellipse-v { border-radius: 40%; }
+
+/* --- 【關鍵修正】當紅綠燈貼紙進入身體感應點後的填滿樣式 --- */
+.drop-zone .sticker-item {
+  width: 100% !important;
+  height: 100% !important;
+  gap: 0 !important;
+}
+.drop-zone .sticker-label {
+  display: none !important; /* 隱私文字不擠壓畫面 */
+}
+.drop-zone .sticker-circle {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: inherit !important; /* 完美繼承身體點的圓形或橢圓形 */
+  box-shadow: none !important;
+}
+
+/* --- 個別部位的大小設定 --- */
+#zone-head { width: 70px; height: 70px; }
+#zone-cheek-l, #zone-cheek-r { width: 30px; height: 25px; }
+#zone-shoulder-l, #zone-shoulder-r { width: 25px; height: 25px; }
+#zone-chest { width: 80px; height: 45px; }
+#zone-private { width: 90px; height: 60px; }
+#zone-hand-l, #zone-hand-r { width: 25px; height: 25px; }
+#zone-arm-l, #zone-arm-r { width: 30px; height: 55px; }
+#zone-thigh-l, #zone-thigh-r { width: 35px; height: 45px; }
+#zone-ankle-l, #zone-ankle-r { width: 30px; height: 23px; }
+
+/* 分隔線 */
+.section-divider {
+  border: 0;
+  height: 2px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+  margin: 40px 0;
+}
+
+/* ================= 第二部分樣式 ================= */
+.people-sidebar {
+  width: 40%;
+  background-color: #f1f2f6;
+  padding: 20px;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+.people-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+.person-sticker {
+  width: 100%;
+  height: 60px;
+  line-height: 60px;
+  border-radius: 12px;
+  background-color: #1e90ff;
+  font-size: 1rem;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+/*   box-shadow: 0 4px 6px rgba(0,0,0,0.15); */
+  box-shadow: none !important;
+  cursor: -webkit-grab;
+  cursor: grab;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+}
+
+/* 右側大格子求助區 */
+.help-grid-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.help-grid-title {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #ff5e7e;
+  margin-bottom: 15px;
+}
+.help-large-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  border: 3px dashed #ff5e7e;
+  border-radius: 15px;
+  background-color: #fffafb;
+  transform: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  align-content: flex-start;
+}
+.placeholder-text {
+  color: #aaa;
+  font-size: 1rem;
+  width: 100%;
+  text-align: center;
+  margin-top: 50px;
+  pointer-events: none;
+}
+
+/* 手機平板響應式排版調整 */
+@media (max-width: 768px) {
+  .layout-split {
+    flex-direction: column;
+    align-items: center;
+  }
+  .sticker-sidebar, .people-sidebar {
+    width: 100%;
+  }
+  .reverse-mobile {
+    flex-direction: column-reverse;
+  }
+}
